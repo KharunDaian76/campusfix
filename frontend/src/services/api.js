@@ -1,8 +1,13 @@
 // api.js
 // Small helper functions for talking to the backend.
 // Keeping all fetch calls in one file makes pages easier to read.
+//
+// NOTE: The frontend now talks to the DEPLOYED backend on Render
+// instead of the local Express server (http://localhost:5000).
+// To run against a local backend during development, just change
+// BASE_URL below back to "http://localhost:5000/api".
 
-const BASE_URL = "http://localhost:5000/api";
+const BASE_URL = "https://campusfix-cf7b.onrender.com/api";
 
 export async function getIssues() {
   const res = await fetch(`${BASE_URL}/issues`);
