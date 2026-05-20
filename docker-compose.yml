@@ -1,0 +1,57 @@
+# ============================================================
+# CampusFix - Docker Compose configuration
+#
+# This file describes the two containers that make up the project:
+#   1. backend   - the Express API (Node.js)
+#   2. frontend  - the React + Vite app
+#
+# Docker Compose automatically creates a small private network so
+# the containers can reach each other by their service name
+# (for example: "backend"). The browser on your computer always
+# talks to the published host ports (localhost:5173 / localhost:5000).
+#
+# Beginner friendly: each important line has a comment.
+# ============================================================
+
+services:
+  # ---------- Backend (Express API) ----------
+  backend:
+    # Build the image from backend/Dockerfile in this folder.
+    build: ./backend
+
+    # A friendly fixed name shows up in "docker ps".
+    container_name: campusfix-backend
+
+    # host_port:container_port
+    # Lets the browser (or curl) reach the API at http://localhost:5000
+    ports:
+      - "5000:5000"
+
+    # Mount the JSON "database" folder from the host into the container.
+    # This way any issues you POST / PUT / DELETE survive container
+    # restarts and you can also open the JSON file on your machine
+    # to see what was saved.
+    volumes:
+      - ./backend/data:/app/data
+
+    # Automatically restart the container if it crashes
+    # (but not when you stop it on purpose).
+    restart: unless-stopped
+
+  # ---------- Frontend (React + Vite) ----------
+  frontend:
+    # Build the image from frontend/Dockerfile in this folder.
+    build: ./frontend
+
+    container_name: campusfix-frontend
+
+    # The Vite dev server runs on 5173 inside the container.
+    # We publish it on the same port on your computer.
+    ports:
+      - "5173:5173"
+
+    # Start the backend first so the API is ready when the frontend loads.
+    depends_on:
+      - backend
+
+    restart: unless-stopped

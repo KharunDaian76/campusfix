@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Broken projector in Lecture Hall 2",
+    "description": "The projector in Lecture Hall 2 keeps flickering during class. It needs urgent repair.",
+    "category": "Classroom",
+    "location": "Block A - Lecture Hall 2",
+    "reportedBy": "student1@campus.edu",
+    "status": "Pending",
+    "createdAt": "2025-08-12T09:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Water leakage in hostel washroom",
+    "description": "There is continuous water leakage from the tap in the second-floor washroom of Boys Hostel B.",
+    "category": "Hostel",
+    "location": "Boys Hostel B - Floor 2",
+    "reportedBy": "student2@campus.edu",
+    "status": "In Progress",
+    "createdAt": "2025-08-15T14:10:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Wi-Fi not working in Library",
+    "description": "The Wi-Fi connection is very weak in the reading section of the central library.",
+    "category": "Network",
+    "location": "Central Library - Reading Section",
+    "reportedBy": "student3@campus.edu",
+    "status": "Resolved",
+    "createdAt": "2025-08-18T11:45:00.000Z"
+  }
+]
